@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calc-box {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            font-size: 16px;
+            width: 90%;
+            margin-top: 10px;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calc-box">
+        <h2>Simple Calculator</h2>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <select id="op">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function calculate() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            let op = document.getElementById("op").value;
+            let answer;
+
+            if (op == "+") {
+                answer = n1 + n2;
+            } 
+            else if (op == "-") {
+                answer = n1 - n2;
+            } 
+            else if (op == "*") {
+                answer = n1 * n2;
+            } 
+            else if (op == "/") {
+                answer = n1 / n2;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + answer;
+        }
+    </script>
+
+</body>
+</html>
